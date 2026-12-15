@@ -1,0 +1,29 @@
+{
+  "category": "architecture",
+  "project": "Baton",
+  "location": ".",
+  "file": "src/store.js",
+  "sha256": "bf4984e74338c4c24b1b47383428b29b2a1c86c3e8fd97dc72fcdbe8aa227673",
+  "id": "atomic-state",
+  "title": "Atomic project state with a single writer",
+  "terms": [
+    "atomic write",
+    "single writer",
+    "writer lock",
+    "state corruption",
+    "atomic save",
+    "file lock",
+    "state persistence",
+    "concurrent writers",
+    "project lock"
+  ],
+  "problem": "Keep two commands from losing each other’s state updates.",
+  "approach": "Reserve an exclusive lock, reread state under it, apply the operation, persist through a temporary file and rename, then close and release in finally.",
+  "dependencies": "Node filesystem primitives, one project root and a local filesystem.",
+  "avoid": "A crash can leave a lock. Check the owning process before removal. A file lock alone does not provide a multi-file transaction.",
+  "verify": "Run a competing writer and a failing callback. Confirm the original state survives and the successful writer releases the lock.",
+  "evidence": "Inspected transaction and atomicWrite, with coverage in the toolkit test for failed transactions and concurrent writers.",
+  "permission": "pattern",
+  "actor": "codex-implementer",
+  "recordedAt": "2026-12-15T13:22:57.624Z"
+}

@@ -1,0 +1,29 @@
+{
+  "category": "animation",
+  "project": "Example animation",
+  "location": "examples/reference-animation",
+  "file": "reference.md",
+  "sha256": "6b54fbec107a21fdf5e5c612652e53b5b70a7a18df4fd1ab1bb055be58743a18",
+  "id": "walking-cycle-gait",
+  "title": "One gait loop for many shoe profiles",
+  "terms": [
+    "walking-cycle",
+    "footwear",
+    "gait",
+    "walking",
+    "footprints",
+    "three.js",
+    "threejs",
+    "walk cycle",
+    "shoe",
+    "walker",
+    "راه رفتن"
+  ],
+  "problem": "Let people compare footwear and surfaces without rebuilding the scene per option.",
+  "approach": "Keep one walker, contact loop and terrain owner. Let a profile vary stride, pitch, release and landing. Recycle the oldest footprints.",
+  "dependencies": "Three.js, scene geometry and an input loop. Check the asset licenses separately.",
+  "avoid": "Changing the scene or restarting a step on each switch risks a visible foot slide. Authored gait is a visual approximation.",
+  "verify": "Check planted contact, a turn, switching mid-step, pause and reduced motion.",
+  "evidence": "Illustrative pattern only. Original source omitted. Validate with the steps in the verify field.",
+  "permission": "pattern"
+}

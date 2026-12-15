@@ -1,0 +1,15 @@
+node_modules/
+.flow/lock
+.flow/*.tmp
+.flow/runs/
+.test-workspaces/
+
+/.flow/
+/Projects/
+/Archives/
+/.local-archives/
+/artifacts/
+.env
+.env.*
+*.pem
+*.key

@@ -1,0 +1,25 @@
+{
+  "category": "workflow",
+  "project": "Baton",
+  "location": ".",
+  "file": "src/stopping.js",
+  "sha256": "d7b722f73e96e7050831a01764568ad7dd0b5fab001d36795ff8b68b324bcb4f",
+  "id": "quality-stop",
+  "title": "Stop when required work and agreed quality pass",
+  "terms": [
+    "stopping policy",
+    "quality target",
+    "quality threshold",
+    "adaptive stopping",
+    "diminishing returns"
+  ],
+  "problem": "Keep optional improvements from turning into an endless task queue.",
+  "approach": "Resolve mandatory failures first. Score distinct builds only when an agreed measure exists. Pause on stalled gains or an exhausted budget and separate suggestions from approval.",
+  "dependencies": "A measure, comparable build identifiers, current checks and a review gate.",
+  "avoid": "Avoid claiming success from an average when a mandatory case is failing. A forecast does not change the measured score.",
+  "verify": "Try a high score with a failed requirement, a plateau below target and a passing score with one optional improvement.",
+  "evidence": "Inspected assessQuality and stoppingDecision. Toolkit run RUN-07f8eb6f covered the 80-to-90 example and stalled progress.",
+  "permission": "pattern",
+  "actor": "codex-implementer",
+  "recordedAt": "2026-12-15T13:22:57.796Z"
+}

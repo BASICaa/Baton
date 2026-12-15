@@ -1,0 +1,25 @@
+{
+  "category": "workflow",
+  "project": "Baton",
+  "location": ".",
+  "file": "src/systems.js",
+  "sha256": "ba550d1da4e57a927e7cf9ed719d80ec68c4bd1f346dae709416c2cfabac7777",
+  "id": "category-reuse",
+  "title": "Category-based system reuse",
+  "terms": [
+    "reusable systems",
+    "system reuse",
+    "reuse lookup",
+    "cross project reuse",
+    "reuse library"
+  ],
+  "problem": "Find earlier solutions across many projects without loading every project or repeating a failed approach.",
+  "approach": "Match bounded task facts to a compact category index, then open documents in those categories. Bind reference files to their hashes and retain the reuse choice on the task.",
+  "dependencies": "Flow CLI, Node file APIs, a managed category index and curated JSON documents.",
+  "avoid": "A keyword match is a lead. Inspect fit and permissions before adaptation. Never link to private runtime data from another project.",
+  "verify": "Try a matching task, an unrelated damaged category and a changed source. Confirm reuse and skip decisions survive handoff.",
+  "evidence": "Inspected taskSystems, recordReuse, discoverSystems and saveSystem. The toolkit integration tests cover these decisions across two isolated projects.",
+  "permission": "pattern",
+  "actor": "codex-implementer",
+  "recordedAt": "2026-12-15T13:33:55.887Z"
+}

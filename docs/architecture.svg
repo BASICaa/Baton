@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="864" viewBox="0 0 1280 864" role="img" aria-labelledby="title description">
+  <title id="title">Baton system architecture</title>
+  <desc id="description">A coding agent sends commands to the Node.js CLI and receives results. The CLI uses bundled files for host setup, workflow and verification. These handlers share one project state file. Setup also writes the guides that the agent reads. Verification writes logs and checks evidence in the project.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#365576"/>
+    </marker>
+    <marker id="return" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 10 5 0 10Z" fill="#087768"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #142e49 }
+      .wordmark { font-size: 40px; font-weight: 750; letter-spacing: -1.5px }
+      .heading { font-size: 30px; font-weight: 500; fill: #38536c }
+      .section { font-size: 15px; font-weight: 700; letter-spacing: 1.8px; fill: #35588b }
+      .node { fill: white; stroke: #bbcbda; stroke-width: 1.7 }
+      .module { stroke: #a6bfdf }
+      .file { stroke: #8dbfb6 }
+      .name { font-size: 25px; font-weight: 650; letter-spacing: -.5px }
+      .body { font-size: 20px; fill: #40586e }
+      .code { font: 19px Consolas, "Liberation Mono", monospace; fill: #2e4a66 }
+      .edge { stroke: #365576; stroke-width: 2.4; fill: none; stroke-linejoin: round; marker-end: url(#arrow) }
+      .both { marker-start: url(#arrow) }
+      .caption { font-size: 17px; font-weight: 600; fill: #365576 }
+      .teal { fill: #066655 }
+      .white { fill: white }
+    </style>
+  </defs>
+  <rect width="1280" height="864" fill="#fbfcfe"/>
+  <g aria-label="Baton">
+    <path d="M84 67 101 34" stroke="#142e49" stroke-width="14" stroke-linecap="round"/>
+    <path d="M105 67 122 34" stroke="#0a8976" stroke-width="14" stroke-linecap="round"/>
+    <text class="wordmark" x="146" y="65">Baton</text>
+    <path d="M280 28V73" stroke="#b9c9d6" stroke-width="2"/>
+    <text class="heading" x="309" y="62">System architecture</text>
+    <path d="M64 96H1216" stroke="#d4dee8" stroke-width="1.5"/>
+  </g>
+
+  <!-- The shaded regions separate code in the toolkit from files in the chosen project. -->
+  <rect x="64" y="302" width="1152" height="240" rx="22" fill="#eaf1fb"/>
+  <text class="section" x="88" y="334">COMMAND HANDLERS</text>
+  <rect x="64" y="626" width="1152" height="212" rx="22" fill="#e2f4ef"/>
+  <text class="section teal" x="88" y="658">PROJECT FILES</text>
+
+  <g text-anchor="middle">
+    <g id="agent">
+      <rect class="node" x="88" y="128" width="304" height="136" rx="15"/>
+      <text class="name" x="240" y="169">Coding agent</text>
+      <text class="body" x="240" y="207">Codex, Claude Code</text>
+      <text class="body" x="240" y="233">or a local agent</text>
+    </g>
+    <g id="cli">
+      <rect x="488" y="128" width="304" height="136" rx="15" fill="#153858"/>
+      <text class="name white" x="640" y="169">Node.js CLI</text>
+      <text class="code white" x="640" y="207">bin/flow.js</text>
+      <text class="body white" x="640" y="233">One command per call</text>
+    </g>
+    <g id="inputs">
+      <rect class="node" x="888" y="128" width="304" height="136" rx="15"/>
+      <text class="name" x="1040" y="169">Toolkit files</text>
+      <text class="code" x="1040" y="207">templates/skills/</text>
+      <text class="code" x="1040" y="233">library/ · config/</text>
+    </g>
+
+    <g id="setup">
+      <rect class="node module" x="88" y="386" width="304" height="132" rx="15"/>
+      <text class="name" x="240" y="427">Host setup</text>
+      <text class="code" x="240" y="463">connect · skill add</text>
+      <text class="code" x="240" y="490">skill sync</text>
+    </g>
+    <g id="workflow">
+      <rect class="node module" x="488" y="386" width="304" height="132" rx="15"/>
+      <text class="name" x="640" y="427">Planning and tasks</text>
+      <text class="code" x="640" y="463">route · next · plan</text>
+      <text class="code" x="640" y="490">task start · task done</text>
+    </g>
+    <g id="checks">
+      <rect class="node module" x="888" y="386" width="304" height="132" rx="15"/>
+      <text class="name" x="1040" y="427">Checks and review</text>
+      <text class="code" x="1040" y="463">verify · runtime</text>
+      <text class="code" x="1040" y="490">gate · stop</text>
+    </g>
+
+    <g id="guides">
+      <rect class="node file" x="88" y="684" width="304" height="130" rx="15"/>
+      <text class="name teal" x="240" y="725">Agent instructions</text>
+      <text class="code" x="240" y="761">AGENTS.md · CLAUDE.md</text>
+      <text class="code" x="240" y="788">.agents/ · .claude/</text>
+    </g>
+    <g id="state">
+      <rect x="488" y="684" width="304" height="130" rx="15" fill="#07695d"/>
+      <text class="name white" x="640" y="725">Project state</text>
+      <text class="code white" x="640" y="761">.flow/state.json</text>
+      <text class="body white" x="640" y="788">Tasks, skills and decisions</text>
+    </g>
+    <g id="evidence">
+      <rect class="node file" x="888" y="684" width="304" height="130" rx="15"/>
+      <text class="name teal" x="1040" y="725">Evidence</text>
+      <text class="code" x="1040" y="761">.flow/runs/</text>
+      <text class="code" x="1040" y="788">.flow/evidence/</text>
+    </g>
+
+    <g id="command-paths">
+      <path class="edge" d="M393 176H484"/>
+      <text class="caption" x="440" y="163">command</text>
+      <path class="edge" d="M487 217H396"/>
+      <text class="caption" x="440" y="241">result</text>
+      <path class="edge" d="M887 196H796"/>
+      <text class="caption" x="840" y="182">inputs</text>
+      <path class="edge" d="M640 264V382"/>
+      <path class="edge" d="M640 352H254Q240 352 240 366V382"/>
+      <path class="edge" d="M640 352H1026Q1040 352 1040 366V382"/>
+      <circle cx="640" cy="352" r="5" fill="#365576"/>
+    </g>
+    <g id="project-paths">
+      <path class="edge" d="M250 518V680"/>
+      <path class="edge both" d="M338 522V570Q338 583 351 583H531Q544 583 544 596V680"/>
+      <text class="caption" x="441" y="570">skill registry</text>
+      <path class="edge both" d="M640 522V680"/>
+      <path class="edge both" d="M942 522V570Q942 583 929 583H749Q736 583 736 596V680"/>
+      <text class="caption" x="839" y="570">checks and results</text>
+      <path class="edge both" d="M1040 522V680"/>
+      <path d="M87 749H51Q33 749 33 731V214Q33 196 51 196H84" fill="none" stroke="#087768" stroke-width="2.6" marker-end="url(#return)"/>
+      <g transform="translate(33 472) rotate(-90)">
+        <rect x="-89" y="-13" width="178" height="26" fill="#fbfcfe"/>
+        <text class="caption teal" y="6">guides the agent</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-02",
+  "reviewAfterDays": 30,
+  "note": "Role mappings are project recommendations inferred from official capability descriptions, not comparative benchmark results. Confirm availability in your host. Local fit requires a hardware and tool-use trial.",
+  "models": [
+    {
+      "host": "codex",
+      "name": "GPT-6 Luna",
+      "selector": "gpt-6-luna",
+      "complexity": "small",
+      "reason": "Scoped edits, triage, and routine documentation.",
+      "source": "https://learn.chatgpt.com/docs/models"
+    },
+    {
+      "host": "codex",
+      "name": "GPT-6.2 Sol",
+      "selector": "gpt-6.2-sol",
+      "complexity": "standard",
+      "reason": "Default candidate for implementation and everyday engineering judgment.",
+      "source": "https://learn.chatgpt.com/docs/models"
+    },
+    {
+      "host": "codex",
+      "name": "GPT-6.2 Astra",
+      "selector": "gpt-6.2-astra",
+      "complexity": "complex",
+      "reason": "Ambiguous architecture, difficult diagnosis, and high-consequence review.",
+      "source": "https://learn.chatgpt.com/docs/models"
+    },
+    {
+      "host": "claude",
+      "name": "Claude Sonnet 5.5",
+      "selector": null,
+      "complexity": "small",
+      "reason": "Candidate for scoped implementation; select the corresponding model available in Claude Code.",
+      "source": "https://www.anthropic.com/claude/sonnet"
+    },
+    {
+      "host": "claude",
+      "name": "Claude Sonnet 5.5",
+      "selector": null,
+      "complexity": "standard",
+      "reason": "Candidate for routine multi-step coding; compare on your own tasks.",
+      "source": "https://www.anthropic.com/claude/sonnet"
+    },
+    {
+      "host": "claude",
+      "name": "Claude Opus 5.5",
+      "selector": null,
+      "complexity": "complex",
+      "reason": "Candidate for demanding coding and review. Check account and host availability.",
+      "source": "https://www.anthropic.com/claude/opus"
+    },
+    {
+      "host": "local",
+      "name": "Qwen3-Coder 30B",
+      "selector": "qwen3-coder:30b",
+      "complexity": "small",
+      "reason": "Local coding trial candidate, not a hardware fit guarantee or claim of the latest/best local model. Validate tool calling, latency, memory, and licensing before adoption.",
+      "source": "https://ollama.com/library/qwen3-coder:30b"
+    }
+  ]
+}

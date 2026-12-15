@@ -1,0 +1,27 @@
+{
+  "category": "speech",
+  "project": "Example speech",
+  "location": "examples/reference-speech",
+  "file": "reference.md",
+  "sha256": "bcd4ac8046b29656f24a3a82884ff2f63a2357928a179668a4e90869de0f9d51",
+  "id": "chunked-transcription",
+  "title": "Chunked transcription with grouped exports",
+  "terms": [
+    "transcription",
+    "transcribe",
+    "voice to text",
+    "speech to text",
+    "subtitles",
+    "whisper",
+    "srt",
+    "رونویسی",
+    "تبدیل گفتار به متن"
+  ],
+  "problem": "Decode long media on a CPU without exposing half-written transcripts.",
+  "approach": "Carry an offset for each audio chunk, clamp segment times, stage TXT, SRT and JSON together, and publish the directory after decoding completes.",
+  "dependencies": "Python, FFmpeg and a transcription backend. Model and decoder can be injected.",
+  "avoid": "Do not publish early or treat low-confidence flags as an accuracy score. Check chunk boundaries for split words.",
+  "verify": "Cancel during decoding, check for no published partial result, then replay silence and verify subtitle order across two chunks.",
+  "evidence": "Illustrative pattern only. Original source omitted. Validate with the steps in the verify field.",
+  "permission": "pattern"
+}

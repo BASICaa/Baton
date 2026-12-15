@@ -1,0 +1,129 @@
+{
+  "verifiedAt": "2026-12-02",
+  "reviewAfterDays": 30,
+  "project": {
+    "stack": "Node.js 22, dependency-free CLI, JSON state, Node test runner, Windows PowerShell",
+    "complexity": "Small codebase with consequential state transitions, compatibility constraints, and provider-neutral agent handoffs",
+    "budget": "Prioritize planner quality; minimize execution cost subject to acceptance checks. Actual subscription cost and retry cost are not measured.",
+    "privacy": "Local files and local checks. Research uses public descriptions without uploading repository contents.",
+    "hardware": "Local Node runtime works; RAM/VRAM and local inference capability have not been profiled.",
+    "availableHosts": [
+      "codex"
+    ]
+  },
+  "sources": [
+    {
+      "id": "official-selection",
+      "kind": "official",
+      "url": "https://learn.chatgpt.com/docs/models",
+      "accessedAt": "2026-12-02",
+      "finding": "OpenAI recommends Astra 6.2 for demanding work, Sol 6.2 for general coding and Luna for focused tasks. All three selectors appear in this desktop host's model list.",
+      "limitations": "Host listing confirms availability here. It does not measure effort, quality or total cost on Flow."
+    },
+    {
+      "id": "terminal-benchmark",
+      "kind": "benchmark",
+      "url": "https://www.tbench.ai/",
+      "accessedAt": "2026-12-02",
+      "finding": "Terminal-Bench 4.1 provides a task suite for evaluating agent work in terminals.",
+      "limitations": "No matched comparison on this repository, at the selected efforts and on this host, was established."
+    },
+    {
+      "id": "developer-trial",
+      "kind": "community",
+      "url": "https://www.reddit.com/r/codex/comments/1wnx8i9/i_gave_astra_sol_and_opus_55_the_same_rust_task/",
+      "accessedAt": "2026-12-02",
+      "finding": "One developer compared completion, time and estimated API cost across four agent/model combinations on one Rust task. The first reports left unresolved issues.",
+      "limitations": "One run per condition with older models at maximum effort. No valid cost or success-rate estimate for Flow or the 6.2 release."
+    }
+  ],
+  "coverage": {
+    "official": "Checked the Codex model guide and desktop selectors. Reviewed provider deprecation pages and the Anthropic, Qwen and Ollama listings for the portable catalog.",
+    "benchmark": "Inspected the Terminal-Bench 4.1 task suite. No project-equivalent controlled comparison was identified.",
+    "community": "Read a first-person Rust task comparison. Used its limitations to inform evaluation design."
+  },
+  "recommendations": {
+    "planner": {
+      "host": "codex",
+      "model": "gpt-6.2-astra",
+      "effort": "high",
+      "allowedEfforts": [
+        "medium",
+        "high"
+      ],
+      "reason": "Use the strongest suitable model exposed by this host for architecture, invariants, and detailed executable contracts; prioritize planning quality as requested.",
+      "confidence": "medium",
+      "sourceIds": [
+        "official-selection"
+      ],
+      "alternatives": [
+        "Astra medium for a bounded milestone after inspecting the code",
+        "Reassess other providers only after availability and representative planning trials are established"
+      ]
+    },
+    "executor": {
+      "host": "codex",
+      "model": "gpt-6-luna",
+      "effort": "medium",
+      "allowedEfforts": [
+        "low",
+        "medium"
+      ],
+      "reason": "Candidate for narrow CLI edits, documentation, and isolated tests with explicit contracts and observable acceptance.",
+      "confidence": "medium",
+      "sourceIds": [
+        "official-selection",
+        "developer-trial"
+      ],
+      "alternatives": [
+        "Assign Sol directly when the task spans interdependent state transitions",
+        "Revisit effort settings after project trials rather than assuming medium is always sufficient"
+      ]
+    },
+    "strongExecutor": {
+      "host": "codex",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "allowedEfforts": [
+        "medium",
+        "high"
+      ],
+      "reason": "Candidate for cross-module integration and difficult implementation diagnosis while preserving the planner's decisions.",
+      "confidence": "medium",
+      "sourceIds": [
+        "official-selection",
+        "developer-trial"
+      ],
+      "alternatives": [
+        "Use Luna for a smaller well-isolated task",
+        "Return to Astra if the plan or architecture is wrong rather than escalating execution repeatedly"
+      ]
+    },
+    "reviewer": {
+      "host": "codex",
+      "model": "gpt-6.2-astra",
+      "effort": "medium",
+      "allowedEfforts": [
+        "medium",
+        "high"
+      ],
+      "reason": "Review compatibility and gate bypass risks against acceptance evidence; use high for difficult state-transition reviews.",
+      "confidence": "medium",
+      "sourceIds": [
+        "official-selection",
+        "terminal-benchmark"
+      ],
+      "alternatives": [
+        "Independent human acceptance review",
+        "Evaluate another available reviewer on the same completed change"
+      ]
+    }
+  },
+  "plannerRationale": "Astra 6.2 is available in this host and is the provider's candidate for demanding cross-file reasoning. Retain the project's high planning and medium review efforts, and the budget/strong split until project trials justify a change.",
+  "trials": [],
+  "limitations": [
+    "The selected model/effort combinations have not been compared on a matched Flow engineering task.",
+    "Skill-output trials do not measure model-tier performance.",
+    "Claude and local inference were not exercised. Hardware fit and total retry-adjusted cost remain unmeasured."
+  ]
+}

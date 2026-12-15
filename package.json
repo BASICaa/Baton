@@ -1,0 +1,10 @@
+{
+  "name": "project-flow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A local, evidence-based harness for AI-assisted project development",
+  "bin": { "project-flow": "./bin/flow.js" },
+  "scripts": { "test": "node --test test/flow.test.js", "flow": "node ./bin/flow.js" },
+  "engines": { "node": ">=22" }
+}

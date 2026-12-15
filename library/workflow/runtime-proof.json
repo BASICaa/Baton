@@ -1,0 +1,23 @@
+{
+  "category": "workflow",
+  "project": "Baton",
+  "location": ".",
+  "file": "src/runtime.js",
+  "sha256": "11206bb453b457a4370806db9c5ea96ff8fd70c2c2499d9f577dacfc67bc010a",
+  "id": "runtime-proof",
+  "title": "Runtime proof bound to the current work",
+  "terms": [
+    "runtime verification",
+    "verification gate",
+    "stale evidence"
+  ],
+  "problem": "Catch claims of success when logs, actual output or the tested build differ.",
+  "approach": "Attach checks to observable scenarios, verify expected markers and require complete observer reports for manual cases. Recheck hashes and the latest run IDs at review.",
+  "dependencies": "Registered commands, a source fingerprint and local evidence files.",
+  "avoid": "An exit code alone can hide a wrong output. A recorded observation still depends on a trustworthy observer.",
+  "verify": "Alter the output marker and a recorded artifact separately. Verify both failures prevent approval.",
+  "evidence": "Inspected checkRuntimeOutput and runtimeResults and matched them to the regression tests in RUN-07f8eb6f.",
+  "permission": "pattern",
+  "actor": "codex-implementer",
+  "recordedAt": "2026-12-15T13:22:57.988Z"
+}

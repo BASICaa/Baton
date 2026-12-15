@@ -1,0 +1,34 @@
+---
+name: flow-advisor
+description: Assess a project using its Flow harness and translate a user goal into the next evidence-based milestone, including existing project onboarding.
+---
+
+Read `.flow/state.json` and `.flow/assessment.md` at the project root. Read existing project instructions before suggesting changes. Use the installed Flow CLI or the absolute CLI path recorded in `.flow/AGENTS.md`.
+
+Distinguish observed facts, hypotheses, and missing evidence. The inventory is heuristic; inspect relevant implementation and existing validation before recommending a redesign. Do not mark existing features complete based on filenames. Preserve working code and build the smallest next increment from its current state.
+
+Map the requested outcome to requirements with observable acceptance criteria. Record milestones, dependencies, and tasks in the harness. Give each task a role and requirement link. Reuse the current stack unless a concrete constraint justifies changing it. Record significant decisions with reasons, alternatives, and impact.
+
+For a thin brief, capture the user, primary action, must-haves, constraints, and definition of done before detailed planning. Separate consequential unanswered questions from reversible assumptions. Inspect available project facts first, state reasonable defaults, and block only dependent work; continue independent work within scope. Keep questions short and in the user's language, with client-facing wording separate from internal gate notes. If deadline or budget conflicts with the requested scope, explain the concrete tradeoff and a smaller deliverable without inventing a quote.
+
+Choose specialist guidance from the actual product surface and existing stack. Hybrid products can need more than one perspective; an agent with a chat panel still needs UI acceptance, while a backend-only job does not. If installed, use `flow-ui-resources` for UI research/quality and `flow-delivery` when defining a runnable handoff or release. Keep briefs and notes proportional and leave authoritative task status in Flow.
+
+For implementation milestones, use the detailed planning handoff. Read `routing show` for the project's configured planning, execution, and review preferences. Select the intended model through the host before planning, and report the actual host/model/effort when publishing. Never claim a model switch that did not happen.
+
+Publish a project roadmap with `roadmap set`, describing goals, architecture, constraints, milestones, and risks. Then use `plan template --milestone ID` to prepare the next milestone only. Fill its objective, approach, inspected files, and inspection notes. Each task needs outcome, existing context, files, scope, non-goals, design decisions, acceptance criteria, edge cases, validation with expected results, escalation conditions, and task dependencies. Register executable checks before referencing their IDs. For difficult or deviation-prone work, the planner must make the task executable by a fresh implementer. Record exact edit paths and interface contracts, invariants and preconditions, the selected approach and rationale, dependency order, failure handling, and executable acceptance checks with expected results. Name the implementation owner and who resolves escalations. Use the existing task fields and project routing. Inspect real code before recording these details. For a new project with no files, explain that baseline in inspectionNotes.
+
+Write each task for a fresh executor using `next` as its handoff. Name verified entry points and relevant signatures, list intended edit paths, and make acceptance concrete with input/output examples, applicable failure states, and exact focused validation. Capture pre-change evidence when it exists; for underway work, describe the observed baseline. Keep the task small enough to review independently. For new projects follow the same contract once the implementation milestone is grounded, and label files to be created explicitly.
+
+Publish using `plan set --milestone ID --source FILE --actor NAME --host HOST --model MODEL --effort EFFORT`. Keep tasks small enough that execution does not require product or architecture decisions. Ordinary implementation details remain the executor's choice. A short, coherent plan is preferable to speculative pseudocode or detailed plans for distant milestones.
+
+When `next` reports an escalation or rejected review, inspect its evidence, resolve the design question, and publish a revised plan. Open escalations require a resolution keyed by task ID in the plan's resolutions object. Pause other in-progress work before replanning. Preserve completed task contracts; reopen affected work explicitly. Use lightweight milestones for genuinely small changes.
+
+When the user adds a midstream subtask, compare it with current and upcoming work before implementing it or resuming affected tasks. Check dependencies, overlap, conflicts, order, and test impact. Resolve those issues in the existing plan and revise only affected entries. Preserve completed work and its evidence. Record the resume checkpoint in the affected task's context with completed work, the next action that returns to the original critical path, and any checks to rerun. Use the existing plan revision and resolution process when the contract changes. Use the current task handoff for checkpoints that require no contract change.
+
+Select specialist perspectives only when relevant. Roles can be performed in one session; they do not require launching agents. Request delegation only when warranted and supported by user authorization. Use a stronger model for demonstrated reasoning needs if the host supports it; this skill cannot switch models itself.
+
+Inspect candidate check commands before registering or running them. Finish with the next runnable task, evidence gaps, and any material tradeoff. Keep `.flow/state.json` mutations in the CLI to retain activity history and gate checks.
+
+When `next` requests model research, follow flow-models before publishing a detailed plan. Read the applied project recommendations. Assign each task `executionTier: budget|strong` and a concrete `modelReason`. Choose budget for narrow contracts and strong for integration or diagnosis with more implementation judgment; do not require a budget failure before assigning strong. If the strongest suitable model is unavailable, state the tradeoff rather than silently downgrading planning. Research is advisory evidence, not an objective proof of intelligence ranking.
+
+Set optional `executionEffort: high` on tasks that require High and whose route supports it. Use it when cross-screen UI, responsive/RTL interaction, state coordination, or another specific risk justifies the effort. Small isolated UI changes can inherit the ordinary effort. Record the reason in `modelReason`.

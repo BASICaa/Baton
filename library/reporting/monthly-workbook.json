@@ -1,0 +1,27 @@
+{
+  "category": "reporting",
+  "project": "Example reporting",
+  "location": "examples/reference-reporting",
+  "file": "reference.md",
+  "sha256": "83ea767ae67890db27f4067b378aef906e56ae82d7f067e1ec97521f779a7f11",
+  "id": "monthly-workbook",
+  "title": "Monthly Persian Excel report",
+  "terms": [
+    "spreadsheet",
+    "excel",
+    "xlsx",
+    "timesheet",
+    "monthly report",
+    "persian calendar",
+    "solar hijri",
+    "اکسل",
+    "گزارش ماهانه"
+  ],
+  "problem": "Generate time reports per Solar Hijri month and preserve the existing workbook update path.",
+  "approach": "Use PersianMonth for the filename and period. Separate first-time Open XML creation from updates. Write through a temporary workbook and clean it up.",
+  "dependencies": "C#/.NET, ZIP/XML, a timekeeping domain model, workbook styles and the existing-report updater.",
+  "avoid": "Month boundaries differ from Gregorian dates. Do not silently overwrite edits by rebuilding every existing workbook.",
+  "verify": "Test month rollover, re-export with manual corrections and recovery from a locked file.",
+  "evidence": "Illustrative pattern only. Original source omitted. Validate with the steps in the verify field.",
+  "permission": "pattern"
+}

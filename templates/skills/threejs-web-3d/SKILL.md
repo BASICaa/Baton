@@ -1,0 +1,46 @@
+---
+name: threejs-web-3d
+description: "Plan, build, and verify browser 3D with Three.js, React Three Fiber, WebGL, WebGPU, or glTF/GLB. Use for genuine depth and occlusion, camera motion, 3D banking, model viewers, and playable 3D browser slices. Route flat UI transitions and simple illustrated hero motion to CSS, SVG, or native browser animation."
+---
+
+# Three.js web 3D
+
+### Choose the technique
+
+Use 3D when perspective, changing silhouettes, spatial interaction, or depth ordering matters. A GLB orbit viewer, an aircraft visibly banking through scene geometry, and a one-level browser 3D prototype qualify. A button transition, a layered SVG cloud drift, and a 2D hero slide or scale do not. If the result can stay flat, use the project's CSS, SVG, or native animation tools.
+
+Check the manifest, lockfile, renderer, scene entry point, asset pipeline, and target browsers and devices. Keep the existing vanilla Three.js or React Three Fiber (R3F) architecture. Match core and addons to the same pinned revision and verify API paths against that revision and upstream documentation. Verify WebGPURenderer's WebGL2 backend for the actual materials, effects, and other required features. Keep visible content and semantic controls available with a static poster or useful equivalent if JavaScript, GPU initialization, or asset loading fails.
+
+### Plan one representative beat
+
+- Name the **start**, **action**, **handoff**, and **end** poses. Identify the subject pivot, camera framing, occluder, and visible cue in both desktop and narrow mobile views. In a game, plan one playable input-to-feedback loop before more levels or systems.
+- Separate world position, model orientation, and camera motion. Drive the beat from one deterministic phase time with explicit input and interruption rules. Continue the same object's transform and velocity across handoffs. Match pose and velocity at a repeating loop seam. For a bank, roll around the model's longitudinal axis and frame it so near and far wings visibly foreshorten. Use real depth ordering for occlusion. Independent fades or slower easing cannot repair a broken path.
+- Record exact files and owners for scene, state, interaction, assets and fallback. Include risky seams, invariants, selected approach and rationale, order and dependencies, failure cases, and executable evidence gates in the Flow handoff. Choose a measured budget for compressed asset bytes, drawing-buffer pixels, frame pacing and minimum acceptable image quality on the target device class. If a contract changes, reconcile affected tasks and tests, record a resume checkpoint, and replan before resuming that work.
+
+### Implement the smallest working slice
+
+- Keep application controls and essential text in semantic DOM. Preserve prompt keyboard and touch input and correct focus during scene transitions. Give decorative motion a static reduced-motion state and keep it from interrupting interaction or moving the reading surface.
+- Separate CSS canvas dimensions from physical pixels, update camera framing on resize, and cap drawing-buffer size where measurements warrant it. Reduce the costly part of the scene first. Render on demand when idle and suspend decorative rendering when hidden or offscreen. In R3F, keep per-frame transforms off React state and use the existing frame loop or invalidation mechanism.
+- Inspect GLB scale, axes, pivot, bounds, clips and materials before compensating in code. Verify texture color space and output under the target lighting. Keep loops, observers, controls and mixers owned by the scene lifecycle. Stop or disconnect them on teardown. Dispose resources the scene owns, including unused geometries, materials, textures and render targets. Respect ownership of cached or shared assets and ignore or release late loads after teardown.
+
+### Verify in a real browser
+
+Start through the actual route. Interact at normal speed on desktop and mobile. Watch playback at 1× and inspect start, midpoint, handoff, ending and the repeat seam. Check an immediate action, keyboard and touch, resize, reduced motion, missing GPU or asset failure, console errors, and frame pacing. Check that idle or unmount work stops. Compare the actual visible cue and budget against the plan. Label emulator evidence separately from physical-device measurements.
+
+Example evidence for an aircraft handoff: record the same action and viewport before and after. Mark the last unobstructed pose, the wing passing behind the foreground, and where the same aircraft emerges. Watch both clips at 1×, confirm that the control responds throughout, and compare the two bank extremes at the displayed mobile size. Include viewport, device type, clip timecodes and any unverified case.
+
+### Compare the shot at delivery size
+
+For a reference-led animation, capture the same viewport, subject variant and input on both surfaces. Include the whole page and identify the canvas bounds. Estimate the subject's screen-space center and height, its travel corridor, negative space and any text or controls it crosses. Mark estimates as frame-specific. Inspect portrait separately. Use the rendered result to tune target, elevation, distance, aspect and vertical field of view. A single screenshot cannot identify a reference camera's exact lens or world position. Bounding-box fit is a starting point for framing. [Three.js camera reference](https://threejs.org/docs/pages/PerspectiveCamera.html) · [Community camera-fit example and assumptions](https://discourse.threejs.org/t/camera-zoom-to-fit-object/936/3)
+
+Block the identifying shapes under flat lighting first. Inspect the key pose as a small silhouette from the delivery camera. Name the landmarks that must read, such as a heel and shaft, a head and supporting leg, or a fuselage and the near wing. Check whether foreshortening, props or overlapping parts hide those landmarks at the most consequential pose. Place foreground and background elements around the action and repeat the check with the interface visible. [Animator Anthony Wong on readable poses](https://www.animationmentor.com/blog/tutorial-building-appealing-character-poses-for-animation/)
+
+Test a physical relationship over time. For a person, track the planted foot against a ground mark while the pelvis passes it. For footwear, check heel contact, sole loading, toe release and the corresponding imprint. For an aircraft, compare roll onset, curved trajectory and rollout against a fixed horizon or ground landmark. Choose the cues appropriate to the maneuver and style. Vary timing and spacing through the beat to convey weight or inertia. A variant should remain distinguishable in motion with its label hidden.
+
+Record the same start, turn and stop at normal speed and extract frames with elapsed times around the critical event. Distinguish travel per second from pose and camera movement. Check phase continuity when switching clips or responding to new input. A synchronized transition can preserve a gait cycle while the root changes speed. Compare contact drift or turning radius where relevant. Revise the earliest failing layer (framing, shape, pose, timing or contact) and replay the same input before adding detail. [Three.js blending example](https://github.com/mrdoob/three.js/blob/dev/examples/webgl_animation_skinning_blending.html) · [Epic locomotion guidance on distance matching and stride warping](https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5.0-release-notes#locomotionimprovements)
+
+### Sources
+
+Technical authority: Three.js [responsive rendering](https://threejs.org/manual/pages/responsive.html), [rendering on demand](https://threejs.org/manual/pages/rendering-on-demand.html), [resource disposal](https://threejs.org/manual/pages/how-to-dispose-of-objects.html), [color management](https://threejs.org/manual/pages/color-management.html), [animation](https://threejs.org/manual/pages/animation-system.html), and [WebGPURenderer](https://threejs.org/manual/pages/webgpurenderer.html). Skill format: [Agent Skills specification](https://agentskills.io/specification).
+
+Comparison, November 2026: [CloudAI-X](https://github.com/CloudAI-X/threejs-skills) was the strongest general-purpose reference in this review for its [fundamentals](https://github.com/CloudAI-X/threejs-skills/blob/main/skills/threejs-fundamentals/SKILL.md) and [performance](https://github.com/CloudAI-X/threejs-skills/blob/main/skills/threejs-performance/SKILL.md) coverage. GitHub showed about 4.6k stars, an adoption signal. [Majid Manzarpour](https://github.com/majidmanzarpour/threejs-game-skills) was the better reference for a playable slice and visual QA. The [Reddit discussion](https://www.reddit.com/r/threejs/comments/1u7atw5/threejs_game_director_skill_system_for_codex/) includes the author's account of the workflow. [Emilio Domínguez](https://github.com/emiliodominguez/threejs-skills) is a newer reference for model inspection and diagnosis, with extra requirements for some scripts. [Wolffe](https://github.com/wolffe/three.js-skills) targets procedural WebGPU and TSL. A [Three.js forum case study](https://discourse.threejs.org/t/adaptive-pixel-ratio-on-phones-step-up-only-what-the-device-sustains/96534) illustrates the pixel ratio and frame pacing tradeoff. Start with a measured pixel cap before adding an adaptive system.

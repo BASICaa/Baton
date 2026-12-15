@@ -1,0 +1,7 @@
+{
+  "goals": ["Owners can invite teammates to the existing application"],
+  "architecture": "Reuse the existing invitation service and authentication layer; validate expiry before membership is created.",
+  "constraints": ["Preserve existing used/revoked invitation behavior", "No database migration unless inspection establishes a need"],
+  "milestones": ["Inspect baseline", "Implement invitation expiry", "Review the complete invitation experience"],
+  "risks": ["An alternate API acceptance path may bypass service validation"]
+}

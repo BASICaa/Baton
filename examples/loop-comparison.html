@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Flow • Compare approaches</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#172922;background:#f5f5ee;font:16px/1.48 system-ui,sans-serif}
+body{margin:0}main{max-width:1180px;margin:auto;padding:0 36px 48px}
+header,.row,.actions,.brand,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row,footer{justify-content:space-between}
+header{height:82px;border-bottom:1px solid #cdd2c8}
+.brand{font-weight:780;letter-spacing:-.7px;font-size:21px}
+.logo{display:grid;grid-template-columns:repeat(3,5px);gap:3px;transform:skew(-20deg)}
+.logo i{height:22px;background:#244737}.logo i:last-child{height:13px;background:#719c77}
+.eyebrow{font:650 12px/1.5 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:1.35px}
+.brand small{color:#58685f;border-left:1px solid #aeb8ac;padding-left:14px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.052em;line-height:1.1;margin:40px 0 14px}
+.lead{max-width:76ch;color:#495a51;font-size:18px}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:32px 0 22px}
+article{background:white;border:1px solid #d5dad1;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;min-width:0;--accent:#294c87;--tint:#e7eefb}
+article+article{--accent:#236549;--tint:#dff2e3}
+.intro,section{padding:24px 26px}.intro{background:var(--tint);color:var(--accent)}
+.tag{display:inline-flex;align-items:center;gap:10px}.letter{display:inline-grid;place-items:center;width:26px;height:26px;background:var(--accent);border-radius:8px;color:white}
+h2{font-size:25px;line-height:1.25;letter-spacing:-.8px;margin:12px 0 6px}
+.intro p{font-size:15px;max-width:55ch;min-height:2.96em}
+section{display:flex;flex-direction:column;gap:16px;flex:1}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.45px}section p,footer p{color:#47574f}
+pre{margin:0;padding:16px 18px;font:15px/1.6 ui-monospace,Consolas,monospace;border-radius:12px;background:#182823;color:#e4faea;white-space:pre-wrap;overflow-wrap:anywhere}
+button{color:white;background:var(--accent,#224334);font:inherit;font-weight:600;cursor:pointer;border:1px solid transparent;border-radius:10px;padding:10px 16px;min-height:44px;overflow-wrap:anywhere;max-width:100%}
+button.light,.actions button:not(:only-child){color:var(--accent,#224334);background:#fff;border-color:#cdd5ce}
+button.reset{color:inherit;background:transparent;padding:4px 8px;min-height:36px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #ac5a00;outline-offset:3px}
+.actions{margin-top:auto;padding-top:8px;gap:8px}.actions button:only-child{width:100%}
+.items{display:flex;gap:8px;flex-wrap:wrap}.item{flex:1 1 36px;text-align:center;padding:11px 4px;background:#f2f4f3;border-radius:10px;color:#425147;font:600 15px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.active{color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 2px var(--accent)}
+.active{position:relative}.active:before{content:'▼';position:absolute;top:-11px;left:calc(50% - 5px);font-size:12px}
+.complete{margin-top:auto;padding:12px 15px;border-radius:10px;background:var(--tint);color:var(--accent);font-weight:650}
+footer{padding:22px 0;align-items:center;gap:24px}footer div{flex:1 1 360px}footer p{margin-top:5px}
+#verdict{border-top:1px solid #cdd2c8;padding:22px 0}#verdict p{margin-top:10px}
+@media(max-width:760px){main{padding:0 16px 30px}h1{margin-top:26px}.lead{font-size:16px}#pair{grid-template-columns:minmax(0,1fr);margin:22px 0 8px}.intro,section{padding:20px}.brand small{display:none}.actions button{flex-grow:1}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Flow <small class="eyebrow">Prototype comparison</small></div><button class="light" id="restart">↺ &nbsp; Restart both</button></header>
+<h1 dir="auto"></h1><p class="lead" dir="auto"></p>
+<div id="pair"></div>
+<footer><div><span class="eyebrow">What to test</span><p dir="auto"></p></div><button aria-controls="verdict" aria-expanded="false" id="reveal">Show recommendation</button></footer>
+<div id="verdict" hidden></div>
+</main>
+<script type="application/json" id="data">{"goal":"When does the loop stop?","prompt":"A piece starts on tile 0. Each call to moveOneTile() moves it forward once. Try both ways to learn the same JavaScript loop.","test":"Change the condition to i \u003c 5 on a fresh board. Can the learner predict the landing tile without hints?","recommend":"creative","panels":[{"title":"Step through the loop","summary":"Follow each value of i and see when the condition changes.","tradeoff":"Easy to follow, but a learner can click through without making a prediction.","eligible":true,"ratings":{"value":4,"originality":2,"feasibility":5,"clarity":5,"relevance":5},"score":85,"screens":[{"title":"Start with i = 0","body":"The condition 0 \u003c 3 is true. Run the first move.","code":"for (let i = 0; i \u003c 3; i++) {\n  moveOneTile();\n}","items":["i = 0","i = 1","i = 2","i = 3"],"active":0,"actions":[{"label":"Run the first move","to":1}]},{"title":"One move complete","body":"The counter increases to 1. The condition 1 \u003c 3 is still true.","code":"for (let i = 0; i \u003c 3; i++) {\n  moveOneTile();\n}","items":["i = 0","i = 1","i = 2","i = 3"],"active":1,"actions":[{"label":"Run the second move","to":2}]},{"title":"Two moves complete","body":"The counter is 2. Since 2 \u003c 3, the loop runs once more.","code":"for (let i = 0; i \u003c 3; i++) {\n  moveOneTile();\n}","items":["i = 0","i = 1","i = 2","i = 3"],"active":2,"actions":[{"label":"Run the third move","to":3}]},{"title":"Three moves, then stop","body":"The final check 3 \u003c 3 is false. The loop ran with 0, 1 and 2. The piece ends on tile 3.","code":"for (let i = 0; i \u003c 3; i++) {\n  moveOneTile();\n}","items":["i = 0","i = 1","i = 2","i = 3"],"active":3,"actions":[]}]},{"title":"Predict the landing","summary":"Borrow a board game rule. Choose a landing tile and replay the moves.","tradeoff":"Makes the off-by-one prediction observable. The tiles add a small visual explanation to maintain.","eligible":true,"ratings":{"value":5,"originality":4,"feasibility":4,"clarity":4,"relevance":5},"score":90,"angle":"transfer","screens":[{"title":"Pick the last tile","body":"The marker starts at 0. Where will it land when the loop finishes?","code":"for (let i = 0; i \u003c 3; i++) {\n  moveOneTile();\n}","items":["Start","1","2","3","4"],"active":0,"actions":[{"label":"Tile 2","to":1},{"label":"Tile 3","to":2},{"label":"Tile 4","to":3}]},{"title":"One more move is possible","body":"After two moves i equals 2. The next check still passes. Try counting the move at i = 0.","code":"for (let i = 0; i \u003c 3; i++) {\n  moveOneTile();\n}","items":["Start","1","2","3","4"],"active":2,"actions":[{"label":"Try again","to":0},{"label":"Replay the moves","to":4}]},{"title":"You chose tile 3","body":"Test the prediction by replaying the three passing checks.","code":"for (let i = 0; i \u003c 3; i++) {\n  moveOneTile();\n}","items":["Start","1","2","3","4"],"active":0,"actions":[{"label":"Replay the moves","to":4}]},{"title":"Check the boundary","body":"Landing on 4 needs a fourth move. Would 3 \u003c 3 let you make one?","code":"for (let i = 0; i \u003c 3; i++) {\n  moveOneTile();\n}","items":["Start","1","2","3","4"],"active":3,"actions":[{"label":"Try again","to":0},{"label":"Replay the moves","to":4}]},{"title":"First landing","body":"0 \u003c 3 passes. The piece moves to tile 1.","code":"for (let i = 0; i \u003c 3; i++) {\n  moveOneTile();\n}","items":["Start","1","2","3","4"],"active":1,"actions":[{"label":"Next move","to":5}]},{"title":"Second landing","body":"1 \u003c 3 passes. The piece moves to tile 2.","code":"for (let i = 0; i \u003c 3; i++) {\n  moveOneTile();\n}","items":["Start","1","2","3","4"],"active":2,"actions":[{"label":"Next move","to":6}]},{"title":"Landed on tile 3","body":"2 \u003c 3 passes, then 3 \u003c 3 fails. The starting tile was zero, and the piece advanced three times.","code":"for (let i = 0; i \u003c 3; i++) {\n  moveOneTile();\n}","items":["Start","1","2","3","4"],"active":3,"actions":[]}]}]}</script>
+<script>
+const data = JSON.parse(document.querySelector('#data').textContent);
+function add(parent, tag, text, cls) {
+  const element = document.createElement(tag);
+  if (text !== undefined) { element.textContent = text; element.dir = 'auto'; }
+  if (cls) element.className = cls;
+  parent.append(element);
+  return element;
+}
+document.title = data.goal + ' • Flow';
+document.querySelector('h1').textContent = data.goal;
+document.querySelector('.lead').textContent = data.prompt;
+document.querySelector('footer p').textContent = data.test;
+const resets = data.panels.map((panel, i) => {
+  const card = add(document.querySelector('#pair'), 'article');
+  const intro = add(card,'div',undefined,'intro');
+  const row = add(intro,'div',undefined,'row');
+  const tag = add(row,'div',undefined,'tag eyebrow');
+  add(tag,'span',i ? 'B' : 'A','letter');
+  add(tag,'span',i ? 'Creative' : 'Standard');
+  const reset = add(row,'button','Restart','reset');
+  reset.setAttribute('aria-label','Restart ' + panel.title);
+  add(intro,'h2',panel.title);
+  add(intro,'p',panel.summary);
+  const surface = add(card,'section');
+  surface.setAttribute('aria-live','polite');
+  function visit(index, focus) {
+    const screen = panel.screens[index];
+    surface.replaceChildren();
+    const heading = add(surface,'h3',screen.title);
+    heading.tabIndex = -1;
+    if (screen.code) add(surface,'pre',screen.code).dir = 'ltr';
+    if (screen.items) {
+      const strip = add(surface,'div',undefined,'items');
+      screen.items.forEach((value,k) => {
+        const node = add(strip,'span',value,k===screen.active?'item active':'item');
+        if (k===screen.active) node.setAttribute('aria-current','step');
+      });
+    }
+    add(surface,'p',screen.body);
+    if (!screen.actions.length) add(surface,'div','✓  Complete','complete');
+    else {
+      const actions = add(surface,'div',undefined,'actions');
+      screen.actions.forEach(a => { add(actions,'button',a.label).onclick = () => visit(a.to,true); });
+    }
+    if (focus) heading.focus({preventScroll:true});
+  }
+  reset.onclick = () => visit(0,true);
+  visit(0,false);
+  return () => visit(0,false);
+});
+const verdict = document.querySelector('#verdict');
+const toggle = document.querySelector('#reveal');
+const recommended = data.panels[data.recommend === 'standard' ? 0 : 1];
+add(verdict,'h3','Try ' + recommended.title + ' first');
+data.panels.forEach(p => add(verdict,'p',p.title + ' (' + p.score + '/100) — ' + p.tradeoff));
+add(verdict,'p','These are rubric judgments. Try the same task with both versions before deciding.');
+function reveal(visible) {
+  verdict.hidden = !visible;
+  toggle.setAttribute('aria-expanded',String(visible));
+  toggle.textContent = visible ? 'Hide recommendation' : 'Show recommendation';
+}
+toggle.onclick = () => reveal(verdict.hidden);
+document.querySelector('#restart').onclick = () => { resets.forEach(reset => reset()); reveal(false); };
+</script>
+</body>
+</html>

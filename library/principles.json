@@ -1,0 +1,38 @@
+{
+  "cognition": {
+    "principle": "Recall before reveal",
+    "apply": "Let a learner make one prediction and then compare it with the result.",
+    "limit": "Offer a hint when the learner has no basis for a prediction. Check transfer on an unseen example.",
+    "source": "https://pubmed.ncbi.nlm.nih.gov/18276894/"
+  },
+  "ui": {
+    "principle": "Redundant cues",
+    "apply": "Pair a highlighted step with a number, label or icon so the active state survives loss of color.",
+    "limit": "Too many competing cues obscure the main action. Check the view without color.",
+    "source": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+  },
+  "ux": {
+    "principle": "Visible outcomes and reversibility",
+    "apply": "Show what changed and let people undo a low-risk experiment.",
+    "limit": "Never promise undo for an irreversible effect. Check recovery after a mistake.",
+    "source": "https://www.nngroup.com/articles/ten-usability-heuristics/"
+  },
+  "architecture": {
+    "principle": "Information hiding",
+    "apply": "Choose the decision most likely to change and keep it behind one small interface.",
+    "limit": "An extra abstraction adds cost if the decision is already stable. Try replacing one dependency.",
+    "source": "https://cse.hkust.edu.hk/~charlesz/comp610/paper/p1053-parnas.pdf"
+  },
+  "games": {
+    "principle": "Mechanics, dynamics and experience",
+    "apply": "Start from the desired player experience, propose a rule and test what behavior that rule encourages.",
+    "limit": "Watch for a cheap winning strategy that bypasses the intended skill.",
+    "source": "https://users.cs.northwestern.edu/~hunicke/MDA.pdf"
+  },
+  "gamification": {
+    "principle": "Progress tied to competence",
+    "apply": "Show progress for a meaningful accomplishment and let the user choose a next challenge.",
+    "limit": "Avoid penalties for breaks and arbitrary points. Check independent success after the reward is gone.",
+    "source": "https://www.sciencedirect.com/science/article/pii/S074756321630855X"
+  }
+}

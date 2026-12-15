@@ -1,0 +1,26 @@
+{
+  "category": "interface",
+  "project": "Example interface",
+  "location": "examples/reference-interface",
+  "file": "reference.md",
+  "sha256": "1ca6a8e13dd8ade85fdb7fd081a83d364ed9188f698799cf0546071929b17c0c",
+  "id": "logical-rtl",
+  "title": "Mixed Persian and English text direction",
+  "terms": [
+    "rtl",
+    "right to left",
+    "text direction",
+    "bidirectional",
+    "bidi",
+    "persian text",
+    "mixed language",
+    "راست به چپ"
+  ],
+  "problem": "Preserve logical text for copy and export while aligning each paragraph.",
+  "approach": "Find the first strong Unicode direction in each paragraph. Fall back to the selected language. Apply native direction and explicit absolute alignment.",
+  "dependencies": "Unicode bidirectional properties and a native rich-text editor. Adapt the paragraph API for the host.",
+  "avoid": "Never reverse stored characters. Check whether the UI toolkit mirrors alignment automatically.",
+  "verify": "Paste Persian, English, numbers and empty lines. Copy out and compare Unicode text, then append a chunk to the current paragraph.",
+  "evidence": "Illustrative pattern only. Original source omitted. Validate with the steps in the verify field.",
+  "permission": "pattern"
+}

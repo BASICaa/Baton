@@ -1,0 +1,290 @@
+{
+  "goal": "When does the loop stop?",
+  "standard": {
+    "title": "Step through the loop",
+    "summary": "Follow each value of i and see when the condition changes.",
+    "tradeoff": "Easy to follow, but a learner can click through without making a prediction.",
+    "ratings": {
+      "value": 4,
+      "originality": 2,
+      "feasibility": 5,
+      "clarity": 5,
+      "relevance": 5
+    },
+    "eligible": true
+  },
+  "rounds": [
+    {
+      "tokens": 610,
+      "candidates": [
+        {
+          "angle": "simplify",
+          "title": "Show the boundary",
+          "summary": "Put the final passing and first failing comparisons next to each other.",
+          "tradeoff": "Very short, but assumes the learner can already trace an iteration.",
+          "ratings": {
+            "value": 3,
+            "originality": 3,
+            "feasibility": 5,
+            "clarity": 4,
+            "relevance": 4
+          },
+          "eligible": true
+        },
+        {
+          "angle": "reframe",
+          "title": "Repair the destination",
+          "summary": "Give the learner a desired destination and let them edit the condition.",
+          "tradeoff": "Develops debugging skills, but adds syntax editing to the first lesson.",
+          "ratings": {
+            "value": 4,
+            "originality": 4,
+            "feasibility": 3,
+            "clarity": 3,
+            "relevance": 4
+          },
+          "eligible": true
+        },
+        {
+          "angle": "transfer",
+          "title": "Predict the landing",
+          "summary": "Borrow a board game rule. Choose a landing tile and replay the moves.",
+          "tradeoff": "Makes the off-by-one prediction observable. The tiles add a small visual explanation to maintain.",
+          "ratings": {
+            "value": 5,
+            "originality": 4,
+            "feasibility": 4,
+            "clarity": 4,
+            "relevance": 5
+          },
+          "eligible": true
+        }
+      ]
+    }
+  ],
+  "preview": {
+    "prompt": "A piece starts on tile 0. Each call to moveOneTile() moves it forward once. Try both ways to learn the same JavaScript loop.",
+    "test": "Change the condition to i < 5 on a fresh board. Can the learner predict the landing tile without hints?",
+    "standard": {
+      "title": "Step through the loop",
+      "screens": [
+        {
+          "title": "Start with i = 0",
+          "body": "The condition 0 < 3 is true. Run the first move.",
+          "code": "for (let i = 0; i < 3; i++) {\n  moveOneTile();\n}",
+          "items": [
+            "i = 0",
+            "i = 1",
+            "i = 2",
+            "i = 3"
+          ],
+          "active": 0,
+          "actions": [
+            {
+              "label": "Run the first move",
+              "to": 1
+            }
+          ]
+        },
+        {
+          "title": "One move complete",
+          "body": "The counter increases to 1. The condition 1 < 3 is still true.",
+          "code": "for (let i = 0; i < 3; i++) {\n  moveOneTile();\n}",
+          "items": [
+            "i = 0",
+            "i = 1",
+            "i = 2",
+            "i = 3"
+          ],
+          "active": 1,
+          "actions": [
+            {
+              "label": "Run the second move",
+              "to": 2
+            }
+          ]
+        },
+        {
+          "title": "Two moves complete",
+          "body": "The counter is 2. Since 2 < 3, the loop runs once more.",
+          "code": "for (let i = 0; i < 3; i++) {\n  moveOneTile();\n}",
+          "items": [
+            "i = 0",
+            "i = 1",
+            "i = 2",
+            "i = 3"
+          ],
+          "active": 2,
+          "actions": [
+            {
+              "label": "Run the third move",
+              "to": 3
+            }
+          ]
+        },
+        {
+          "title": "Three moves, then stop",
+          "body": "The final check 3 < 3 is false. The loop ran with 0, 1 and 2. The piece ends on tile 3.",
+          "code": "for (let i = 0; i < 3; i++) {\n  moveOneTile();\n}",
+          "items": [
+            "i = 0",
+            "i = 1",
+            "i = 2",
+            "i = 3"
+          ],
+          "active": 3,
+          "actions": []
+        }
+      ]
+    },
+    "creative": {
+      "title": "Predict the landing",
+      "screens": [
+        {
+          "title": "Pick the last tile",
+          "body": "The marker starts at 0. Where will it land when the loop finishes?",
+          "code": "for (let i = 0; i < 3; i++) {\n  moveOneTile();\n}",
+          "items": [
+            "Start",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": 0,
+          "actions": [
+            {
+              "label": "Tile 2",
+              "to": 1
+            },
+            {
+              "label": "Tile 3",
+              "to": 2
+            },
+            {
+              "label": "Tile 4",
+              "to": 3
+            }
+          ]
+        },
+        {
+          "title": "One more move is possible",
+          "body": "After two moves i equals 2. The next check still passes. Try counting the move at i = 0.",
+          "code": "for (let i = 0; i < 3; i++) {\n  moveOneTile();\n}",
+          "items": [
+            "Start",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": 2,
+          "actions": [
+            {
+              "label": "Try again",
+              "to": 0
+            },
+            {
+              "label": "Replay the moves",
+              "to": 4
+            }
+          ]
+        },
+        {
+          "title": "You chose tile 3",
+          "body": "Test the prediction by replaying the three passing checks.",
+          "code": "for (let i = 0; i < 3; i++) {\n  moveOneTile();\n}",
+          "items": [
+            "Start",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": 0,
+          "actions": [
+            {
+              "label": "Replay the moves",
+              "to": 4
+            }
+          ]
+        },
+        {
+          "title": "Check the boundary",
+          "body": "Landing on 4 needs a fourth move. Would 3 < 3 let you make one?",
+          "code": "for (let i = 0; i < 3; i++) {\n  moveOneTile();\n}",
+          "items": [
+            "Start",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": 3,
+          "actions": [
+            {
+              "label": "Try again",
+              "to": 0
+            },
+            {
+              "label": "Replay the moves",
+              "to": 4
+            }
+          ]
+        },
+        {
+          "title": "First landing",
+          "body": "0 < 3 passes. The piece moves to tile 1.",
+          "code": "for (let i = 0; i < 3; i++) {\n  moveOneTile();\n}",
+          "items": [
+            "Start",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": 1,
+          "actions": [
+            {
+              "label": "Next move",
+              "to": 5
+            }
+          ]
+        },
+        {
+          "title": "Second landing",
+          "body": "1 < 3 passes. The piece moves to tile 2.",
+          "code": "for (let i = 0; i < 3; i++) {\n  moveOneTile();\n}",
+          "items": [
+            "Start",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": 2,
+          "actions": [
+            {
+              "label": "Next move",
+              "to": 6
+            }
+          ]
+        },
+        {
+          "title": "Landed on tile 3",
+          "body": "2 < 3 passes, then 3 < 3 fails. The starting tile was zero, and the piece advanced three times.",
+          "code": "for (let i = 0; i < 3; i++) {\n  moveOneTile();\n}",
+          "items": [
+            "Start",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "active": 3,
+          "actions": []
+        }
+      ]
+    }
+  }
+}

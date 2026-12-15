@@ -1,0 +1,27 @@
+{
+  "category": "learning",
+  "project": "Example learning",
+  "location": "examples/reference-learning",
+  "file": "reference.md",
+  "sha256": "7e5169de624e0d7385989e1fd43c975d5c53b237ed3bbb5d9384245fff800eca",
+  "id": "progress-map",
+  "title": "Sliding practice progress map",
+  "terms": [
+    "progress path",
+    "session progress",
+    "lesson progress",
+    "learning path",
+    "practice progress",
+    "gamification",
+    "lesson map",
+    "progress tracker",
+    "مسیر یادگیری"
+  ],
+  "problem": "Show where the learner is in a long sequence on a small screen.",
+  "approach": "Keep up to seven numbered steps visible around the current step. Use a single geometric path for completed segments and progress distance.",
+  "dependencies": "Pure TypeScript geometry plus a view that draws an SVG path.",
+  "avoid": "Keep actual lesson completion in the domain model. Never infer mastery from animation position.",
+  "verify": "Compare zero, one, seven and eight steps. Check both ends, resizing and the point where the visible window shifts.",
+  "evidence": "Illustrative pattern only. Original source omitted. Validate with the steps in the verify field.",
+  "permission": "pattern"
+}

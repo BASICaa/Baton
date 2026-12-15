@@ -1,0 +1,26 @@
+{
+  "objective": "Reject expired invitations without creating membership",
+  "approach": "Add the expiry guard to the existing acceptance service before its membership write.",
+  "inspectedFiles": ["src/invitations.js"],
+  "inspectionNotes": "Example only: inspect the real project and replace these paths and assumptions before publishing.",
+  "resolutions": {},
+  "tasks": [
+    {
+      "taskId": "REPLACE_WITH_TASK_ID",
+      "executionTier": "budget",
+      "executionEffort": null,
+      "modelReason": "A bounded guard change with explicit edge cases and existing test infrastructure; escalate unexpected integration complexity.",
+      "outcome": "Expired invitations fail through the existing acceptance endpoint",
+      "context": "The existing invitation record is assumed to contain expiresAt; verify the actual implementation.",
+      "files": ["src/invitations.js", "test/invitations.test.js"],
+      "scope": ["Validate expiry before creating membership", "Cover the expiry boundary"],
+      "nonGoals": ["No authentication rewrite", "No invitation UI redesign"],
+      "decisions": ["An invitation is expired when expiresAt is less than or equal to the current time", "Reuse the existing clock abstraction and error response format"],
+      "acceptanceCriteria": ["Future-dated invitations succeed", "Expired invitations fail without a membership write", "Used and revoked invitation behavior is preserved"],
+      "edgeCases": ["Exactly equal expiry and current time", "Already revoked invitation"],
+      "validation": [{ "checkId": "REPLACE_WITH_CHECK_ID", "expected": "Invitation integration tests pass for valid, past-expiry, equality, used, and revoked cases" }],
+      "escalationConditions": ["The record lacks expiresAt", "No shared clock abstraction exists", "Another acceptance path bypasses this service"],
+      "dependsOn": []
+    }
+  ]
+}

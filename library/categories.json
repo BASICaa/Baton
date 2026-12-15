@@ -1,0 +1,84 @@
+{
+  "speech": [
+    "transcription",
+    "transcribe",
+    "voice to text",
+    "speech to text",
+    "subtitles",
+    "whisper",
+    "srt",
+    "رونویسی",
+    "تبدیل گفتار به متن"
+  ],
+  "learning": [
+    "progress path",
+    "session progress",
+    "lesson progress",
+    "learning path",
+    "practice progress",
+    "gamification",
+    "lesson map",
+    "progress tracker",
+    "مسیر یادگیری"
+  ],
+  "animation": [
+    "walking-cycle",
+    "footwear",
+    "gait",
+    "walking",
+    "footprints",
+    "three.js",
+    "threejs",
+    "walk cycle",
+    "shoe",
+    "walker",
+    "راه رفتن"
+  ],
+  "reporting": [
+    "spreadsheet",
+    "excel",
+    "xlsx",
+    "timesheet",
+    "monthly report",
+    "persian calendar",
+    "solar hijri",
+    "اکسل",
+    "گزارش ماهانه"
+  ],
+  "workflow": [
+    "runtime verification",
+    "stopping policy",
+    "quality target",
+    "verification gate",
+    "stale evidence",
+    "reusable systems",
+    "system reuse",
+    "reuse lookup",
+    "quality threshold",
+    "adaptive stopping",
+    "diminishing returns",
+    "cross project reuse",
+    "reuse library"
+  ],
+  "interface": [
+    "rtl",
+    "right to left",
+    "text direction",
+    "bidirectional",
+    "bidi",
+    "persian text",
+    "mixed language",
+    "راست به چپ"
+  ],
+  "architecture": [
+    "atomic write",
+    "single writer",
+    "writer lock",
+    "state corruption",
+    "atomic save",
+    "file lock",
+    "state persistence",
+    "concurrent writers",
+    "project lock"
+  ]
+}

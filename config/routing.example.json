@@ -1,0 +1,6 @@
+{
+  "planner": { "host": "codex", "model": "gpt-6-astra", "effort": "high", "allowedEfforts": ["medium", "high"] },
+  "executor": { "host": "codex", "model": "gpt-6-luna", "effort": "medium", "allowedEfforts": ["low", "medium"] },
+  "strongExecutor": { "host": "codex", "model": "gpt-6-sol", "effort": "medium", "allowedEfforts": ["medium", "high"] },
+  "reviewer": { "host": "codex", "model": "gpt-6-astra", "effort": "medium", "allowedEfforts": ["medium", "high"] }
+}
