@@ -158,6 +158,20 @@ test('relocation refuses incomplete, unsafe or running copies without partial ch
   assert.equal(command(root, ['status']).milestones[0].tasks[0].owner, 'builder');
 });
 
+test('milestone insertion preserves existing dependencies and rejects cycles', t => {
+  const root = fixture(t), active = onboard(root).milestones[0];
+  const add = ['milestone', 'add', '--title'];
+  const target = command(root, [...add, 'Later', '--depends', active.id]);
+  const first = command(root, [...add, 'First', '--before', target.id]);
+  command(root, [...add, 'Cycle', '--depends', target.id, '--before', first.id], false);
+  command(root, [...add, 'Too late', '--before', active.id], false);
+  const list = command(root, ['status']).milestones;
+  assert.deepEqual(list.map(m => m.id), [active.id, first.id, target.id]);
+  assert.deepEqual(list.at(-1).dependsOn, [active.id, first.id]);
+  command(root, ['milestone', 'defer', '--id', active.id, '--reason', 'Start independent work']);
+  command(root, ['milestone', 'start', '--id', first.id]);
+});
+
 test('deferral preserves unfinished contracts and blockers while independent work starts', t => {
   const root = fixture(t), state = onboard(root), old = state.milestones[0];
   command(root, ['task', 'block', '--id', old.tasks[0].id, '--reason', 'Missing checked references']);
@@ -315,6 +329,30 @@ test('runtime plans require concrete baselines, clear targets and critical recov
   const milestone = state.milestones[0];
   assert.match(command(root, ['task', 'add', '--milestone', milestone.id, '--title', 'Extra polish', '--role', 'code', '--requirement', milestone.tasks[0].requirement], false), /scope is fixed/);
   runtimeInput(root, 'record', { observations: [] }, false);
+});
+
+test('runtime transfer preserves an unobserved manual check on a dependent milestone', t => {
+  const root = fixture(t), current = onboard(root).milestones[0];
+  const later = command(root, ['milestone', 'add', '--title', 'Release', '--depends', current.id]);
+  const other = command(root, ['milestone', 'add', '--title', 'Independent']);
+  const add = id => command(root, ['task', 'add', '--milestone', id, '--role', 'testing',
+    '--title', 'Release trial', '--requirement', current.tasks[0].requirement]);
+  add(later.id); add(other.id);
+  const plan = runtimeInput(root, 'set', { scenarios: [primary, { ...primary, id: 'release' }] });
+  const file = path.join(root, 'release.json');
+  const move = ['runtime', 'transfer', '--actor', 'planner', '--reason', 'Reader available at release',
+    '--source', file, '--id', 'release', '--to'];
+  fs.writeFileSync(file, JSON.stringify({ scenarios: [{ ...primary, id: 'release' }] }));
+  command(root, [...move, later.id], false);
+  fs.writeFileSync(file, JSON.stringify({ scenarios: [primary] }));
+  command(root, [...move, other.id], false);
+  assert.deepEqual(command(root, ['next']).scenarios, plan.scenarios);
+  command(root, [...move, later.id]);
+  const [before, after] = command(root, ['status']).milestones;
+  assert.deepEqual(before.runtime.scenarios, [plan.scenarios[0]]);
+  assert.deepEqual(after.runtime.scenarios, plan.scenarios);
+  assert.deepEqual(after.runtime.rounds, []);
+  command(root, [...move, later.id], false);
 });
 
 test('runtime verifies actual CLI output, changes strategy on repeats and rejects stale logs or code', t => {

@@ -31,7 +31,7 @@ ${routeHelp}
 project relocate --from PATH --name NAME --reason TEXT
                                            Rebind active checks after a move/copy; preserve history
 requirement add --title TEXT --acceptance TEXT
-milestone add --title TEXT [--depends M-ID,M-ID] [--mode detailed|lightweight]
+milestone add --title TEXT [--depends M-ID,M-ID] [--before M-ID] [--mode detailed|lightweight]
 milestone mode --id M-ID --mode detailed|lightweight --reason TEXT
 milestone start --id M-ID
 milestone defer --id M-ID --reason TEXT      Preserve unfinished work and release active slot
@@ -72,6 +72,8 @@ check retire --id C-ID --replacement C-ID --reason TEXT
 verification configure --exclude JSON_ARRAY --reason TEXT
 runtime template | capabilities | show      Inspect scenario format, available checks or current evidence
 runtime set --source FILE --actor NAME      Agree scenarios and/or a quality target before task start
+runtime transfer --id SCENARIO --to M-ID --source FILE --actor NAME --reason TEXT
+                                           Move a pending manual test into a dependent stage's new runtime plan
 runtime record --source FILE --actor NAME   Record observations after task completion and checks
 verify                                     Execute all explicitly registered checks
 stop                                       Read the decision, blockers and optional improvement
@@ -245,6 +247,29 @@ async function main() {
       const milestone = active(state);
       if (!milestone) throw new Error('No active milestone.');
       if (command === 'stop' && action === 'suggest') return suggest(state, root, milestone, o);
+      if (command === 'runtime' && action === 'transfer') {
+        const target = get(state.milestones, need('to')), actor = need('actor'), reason = need('reason');
+        const plan = milestone.runtime, key = need('id');
+        const scenario = plan?.scenarios.find(s => s.id === key);
+        if (!scenario || scenario.checkId || plan.rounds.length || milestone.review ||
+            milestone.tasks.some(t => t.status === 'in-progress')) {
+          throw new Error('Only unobserved manual cases can transfer before review and between tasks.');
+        }
+        const parents = new Set(target.dependsOn);
+        for (const id of parents) get(state.milestones, id).dependsOn.forEach(p => parents.add(p));
+        if (target.status !== 'planned' || !parents.has(milestone.id)) throw new Error('Choose a planned dependent milestone.');
+        const remaining = plan.scenarios.filter(s => s !== scenario);
+        const required = ['primary', 'edge', 'recovery'].slice(0, Math.max(1, plan.level - 1));
+        if (required.some(kind => !remaining.some(s => s.case === kind))) throw new Error('Keep all required case types in the original plan.');
+        const input = source();
+        if (!Array.isArray(input.scenarios)) throw new Error('Supply the destination scenarios.');
+        input.scenarios.push(scenario);
+        const contract = setRuntime(state, target, input, actor, sourceFingerprint(state, root));
+        plan.scenarios = remaining;
+        invalidate(state);
+        event(state, actor, 'runtime.transferred', { from: milestone.id, to: target.id, scenario, reason });
+        return contract;
+      }
       if (command === 'runtime' && action === 'set') {
         const contract = setRuntime(state, milestone, source(), need('actor'), sourceFingerprint(state, root));
         invalidate(state);
@@ -265,7 +290,19 @@ async function main() {
         deps.forEach(dep => get(state.milestones, dep));
         const item = { id: id('M'), title: need('title'), dependsOn: deps, status: 'planned', tasks: [], review: null, waiver: null };
         item.planningMode = planningMode;
-        state.milestones.push(item); event(state, 'planner', 'milestone.added', item); return item;
+        if (o.before !== undefined) {
+          const target = get(state.milestones, need('before'));
+          if (target.status !== 'planned') throw new Error('Can only insert before a planned milestone.');
+          const pending = new Set(deps);
+          for (const dep of pending) {
+            if (dep === target.id) throw new Error('Milestone dependency cycle.');
+            get(state.milestones, dep).dependsOn.forEach(parent => pending.add(parent));
+          }
+          target.dependsOn.push(item.id);
+          state.milestones.splice(state.milestones.indexOf(target), 0, item);
+          event(state, 'planner', 'milestone.prerequisite-added', { id: target.id, prerequisite: item.id });
+        } else state.milestones.push(item);
+        event(state, 'planner', 'milestone.added', item); return item;
       }
       const item = get(state.milestones, need('id'));
       if (action === 'mode') {
